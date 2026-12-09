@@ -2,8 +2,12 @@
 
 This directory contains the Architecture Decision Records (ADRs) for the SQTree project.
 
-ADRs document significant architectural and technical decisions, their context, rationale, alternatives, and consequences.
+ADRs document significant architectural, technical, and organizational decisions, including their context, requirements, considered alternatives, rationale, and consequences.
+
+The creation, organization, review, acceptance, maintenance, and evolution of ADRs are governed by [ADR 0001 — ADR Conventions](0001_adr_conventions.md).
 
 ## Records
 
-No Architecture Decision Records have been published yet.
+| ID   | Title                                      | Status   | Date       |
+| ---- | ------------------------------------------ | -------- | ---------- |
+| 0001 | [ADR Conventions](0001_adr_conventions.md) | Accepted | 2026-12-09 |
