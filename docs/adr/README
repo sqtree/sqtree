@@ -8,6 +8,7 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 
 ## Records
 
-| ID   | Title                                      | Status   | Date       |
-| ---- | ------------------------------------------ | -------- | ---------- |
-| 0001 | [ADR Conventions](0001_adr_conventions.md) | Accepted | 2026-12-09 |
+| ID   | Title                                                    | Status   | Date       |
+| ---- | -------------------------------------------------------- | -------- | ---------- |
+| 0001 | [ADR Conventions](0001_adr_conventions.md)               | Accepted | 2026-12-09 |
+| 0002 | [Workspace Architecture](0002_workspace_architecture.md) | Accepted | 2026-12-09 |
