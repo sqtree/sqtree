@@ -18,3 +18,4 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 | 0006 | [File Naming Conventions](0006_file_naming_conventions.md)                                 | Accepted | 2026-12-10 |
 | 0007 | [Struct Naming Conventions](0007_struct_naming_conventions.md)                             | Accepted | 2026-12-11 |
 | 0008 | [Enum Naming Conventions](0008_enum_naming_conventions.md)                                 | Accepted | 2026-12-11 |
+| 0009 | [Function Naming Conventions](0009_function_naming_conventions.md)                         | Accepted | 2026-12-11 |
