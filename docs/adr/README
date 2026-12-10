@@ -22,3 +22,4 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 | 0010 | [Test Function Naming Conventions](0010_test_function_naming_conventions.md)               | Accepted | 2026-12-11 |
 | 0011 | [Rustdoc Conventions](0011_rustdoc_conventions.md)                                         | Accepted | 2026-12-11 |
 | 0012 | [Trait Naming Conventions](0012_trait_naming_conventions.md)                               | Accepted | 2026-12-11 |
+| 0013 | [Implementation Flow](0013_implementation_flow.md)                                         | Accepted | 2026-12-11 |
