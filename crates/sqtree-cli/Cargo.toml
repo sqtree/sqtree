@@ -1,0 +1,17 @@
+[package]
+name = "sqtree-cli"
+description = "The command-line interface for the SQTree ecosystem"
+publish.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+
+[[bin]]
+name = "sqtree"
+path = "src/main.rs"
+
+[lints]
+workspace = true

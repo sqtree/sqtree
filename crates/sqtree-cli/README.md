@@ -4,4 +4,4 @@ The command-line interface for the SQTree ecosystem.
 
 ## Status
 
-Under architectural planning. Implementation has not yet started.
+This package contains only a structural entry point. The executable exits successfully without output; no CLI commands are implemented.

@@ -6,7 +6,7 @@ SQTree is a modular, production-oriented SQL toolkit for Rust, designed to provi
 
 ## Project Status
 
-SQTree is currently in the architectural planning and initial development stage. Its capabilities are planned and are not yet available for production use.
+SQTree contains an initial structural Rust workspace. Its capabilities are planned and are not yet available for production use. The coordinated package version is `0.1.0`; packages are unpublished and publication is disabled.
 
 ## Planned Components
 
@@ -23,8 +23,12 @@ SQTree is currently in the architectural planning and initial development stage.
 
 ## Architecture
 
-Architectural decisions are documented through Architecture Decision Records (ADRs) in the [docs/adr](docs/adr/) directory.
+Architectural decisions are documented through Architecture Decision Records (ADRs) in the [docs/adr](docs/adr/) directory. Approved capability requirements are maintained in [docs/requirements](docs/requirements/).
+
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for prerequisites, verification commands, and integration governance.
 
 ## License
 
-The intended licensing model is dual licensing under either the MIT License or the Apache License, Version 2.0. License files will be provided during repository initialization.
+SQTree is dual-licensed under either the [MIT License](LICENSE-MIT) or the [Apache License, Version 2.0](LICENSE-APACHE), at your option.
