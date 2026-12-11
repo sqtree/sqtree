@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main, 'release/**']
+  push:
+    branches: [main, 'release/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: format
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify format
+        run: |
+          cargo ws-fmt-check
+
+  check:
+    name: check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify check
+        run: |
+          cargo ws-check --locked
+
+  clippy:
+    name: clippy
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify clippy
+        run: |
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  test:
+    name: test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify test
+        run: |
+          cargo ws-test --locked
+
+  doc-test:
+    name: doc-test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify doc-test
+        run: |
+          cargo ws-doc-test --locked
+
+  doc:
+    name: doc
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify doc
+        run: |
+          cargo ws-doc --locked
+
+  architecture:
+    name: architecture
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned Rust toolchain
+        run: |
+          rustup toolchain install 1.100.0 --profile minimal --component rustfmt --component clippy --component rust-src
+          rustc --version --verbose
+          cargo --version
+      - name: Verify architecture
+        run: |
+          cargo ws-metadata --locked
+          cargo ws-metadata-all-features --locked
+          cargo ws-tree --locked
+          cargo ws-tree-normal-build --locked
+          cargo ws-tree-dev --locked
+          cargo ws-tree-features --locked
+          cargo ws-tree-duplicates --locked
+          cargo tree --workspace --target all --all-features --locked
+          cargo metadata --format-version 1 --all-features --locked > "$RUNNER_TEMP/sqtree-metadata.json"
+          # Initialization-specific assertions: update only with an approved capability.
+          jq -e '
+            .workspace_root as $root
+            | ([.packages[].name] | sort) == ["sqtree", "sqtree-cli", "sqtree-core", "sqtree-migrate", "sqtree-mysql", "sqtree-orm", "sqtree-pgsql", "sqtree-query"]
+              and (.workspace_members | length == 8)
+              and ((.workspace_members | sort) == ([.packages[].id] | sort))
+              and (all(.packages[];
+                .version == "0.1.0" and .edition == "2024" and .rust_version == "1.100.0"
+                and .license == "MIT OR Apache-2.0" and .publish == []
+                and .source == null and .dependencies == [] and .features == {}
+                and (.targets | length == 1)
+                and (if .name == "sqtree-cli" then
+                  .manifest_path == ($root + "/crates/sqtree-cli/Cargo.toml")
+                  and .targets[0].name == "sqtree" and .targets[0].kind == ["bin"]
+                  and .targets[0].src_path == ($root + "/crates/sqtree-cli/src/main.rs")
+                else
+                  (if .name == "sqtree-pgsql" then "sqtree-engine/pgsql"
+                   elif .name == "sqtree-mysql" then "sqtree-engine/mysql"
+                   else .name end) as $dir
+                  | .manifest_path == ($root + "/crates/" + $dir + "/Cargo.toml")
+                  and .targets[0].kind == ["lib"]
+                  and .targets[0].name == (.name | gsub("-"; "_"))
+                  and .targets[0].src_path == ($root + "/crates/" + $dir + "/src/lib.rs")
+                end)))
+              and (.resolve.nodes | length == 8)
+              and (([.resolve.nodes[].id] | sort) == (.workspace_members | sort))
+              and (all(.resolve.nodes[]; .dependencies == [] and .deps == []))
+          ' "$RUNNER_TEMP/sqtree-metadata.json"
+          git ls-files --error-unmatch Cargo.lock
+          git diff --exit-code -- Cargo.lock

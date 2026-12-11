@@ -1,0 +1,18 @@
+[package]
+name = "sqtree-core"
+description = "The shared foundational component of the SQTree ecosystem"
+publish.workspace = true
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+rust-version.workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+[lints]
+workspace = true
