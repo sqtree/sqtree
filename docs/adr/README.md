@@ -29,3 +29,4 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 | 0017 | [Development Tooling Governance](0017_development_tooling_governance.md)                   | Accepted | 2026-12-11 |
 | 0018 | [Requirements Documentation Conventions](0018_requirements_documentation_conventions.md)   | Accepted | 2026-12-11 |
 | 0019 | [Rust Implementation Standards](0019_rust_implementation_standards.md)                     | Accepted | 2026-12-11 |
+| 0020 | [External Dependency Governance](0020_external_dependency_governance.md)                   | Accepted | 2026-12-11 |
