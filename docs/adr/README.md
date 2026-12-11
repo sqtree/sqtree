@@ -31,3 +31,4 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 | 0019 | [Rust Implementation Standards](0019_rust_implementation_standards.md)                     | Accepted | 2026-12-11 |
 | 0020 | [External Dependency Governance](0020_external_dependency_governance.md)                   | Accepted | 2026-12-11 |
 | 0021 | [Testing and Verification Strategy](0021_testing_and_verification_strategy.md)             | Accepted | 2026-12-11 |
+| 0022 | [Continuous Integration Governance](0022_continuous_integration_governance.md)             | Accepted | 2026-12-11 |
