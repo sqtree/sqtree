@@ -26,3 +26,4 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 | 0014 | [Branching Strategy](0014_branching_strategy.md)                                           | Accepted | 2026-12-11 |
 | 0015 | [Commit Conventions](0015_commit_conventions.md)                                           | Accepted | 2026-12-11 |
 | 0016 | [Versioning and Release Strategy](0016_versioning_and_release_strategy.md)                 | Accepted | 2026-12-11 |
+| 0017 | [Development Tooling Governance](0017_development_tooling_governance.md)                   | Accepted | 2026-12-11 |
