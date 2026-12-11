@@ -35,3 +35,4 @@ The creation, organization, review, acceptance, maintenance, and evolution of AD
 | 0023 | [Security Architecture](0023_security_architecture.md)                                     | Accepted | 2026-12-11 |
 | 0024 | [Error-Handling Architecture](0024_error_handling_architecture.md)                         | Accepted | 2026-12-11 |
 | 0025 | [Public API Design Conventions](0025_public_api_design_conventions.md)                     | Accepted | 2026-12-11 |
+| 0026 | [Inter-Crate Communication Architecture](0026_inter_crate_communication_architecture.md)   | Accepted | 2026-12-11 |
